@@ -1325,6 +1325,20 @@
   </div>
 </div>
 
+<script>
+/* Deterrent only: blocks right-click and the usual inspect/view-source shortcuts. */
+(function(){
+  var ok=function(t){return t&&t.closest&&t.closest('input,textarea,[contenteditable="true"]');};
+  document.addEventListener('contextmenu',function(e){if(!ok(e.target))e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(e.key==='F12'||
+       (m&&e.shiftKey&&['i','j','c','k'].indexOf(k)>-1)||
+       (m&&e.altKey&&['i','j','c','u'].indexOf(k)>-1)||
+       (m&&k==='u')||(m&&k==='s')){e.preventDefault();e.stopPropagation();}
+  },true);
+})();
+</script>
 <script src="/app.js"></script>
 </body>
 </html>
