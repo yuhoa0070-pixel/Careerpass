@@ -2,9 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 // News feed for /news. Combines:
-//   1. CamboJA News (RSS)
-//   2. News Today NTTV (sitemap -> each article's title / description / image)
-//   3. TreyVisai's own posts from api/news-posts.json
+//   1. News Today NTTV (sitemap -> each article's title / description / image)
+//   2. TreyVisai's own posts from api/news-posts.json (empty by default)
 // Only headline, a short excerpt, image and a link back to the original are exposed
 // (News Today NTTV's robots.txt allows search-style excerpts with hyperlinks; no full articles).
 
@@ -14,7 +13,6 @@ const MAX_ITEMS = 24;
 const OWN_FILE = path.join(__dirname, 'news-posts.json');
 
 const SOURCES = {
-  cambojanews: { name: 'CamboJA News', url: 'https://cambojanews.com' },
   nttv: { name: 'News Today NTTV', url: 'https://newstodaynttv.com.kh' },
   treyvisai: { name: 'TreyVisai', url: 'https://www.treyvisai.com' }
 };
@@ -73,30 +71,6 @@ function meta(html, prop) {
   return m ? decodeEntities(m[1]) : '';
 }
 
-async function fromCambojaNews() {
-  const xml = await getText('https://cambojanews.com/feed/');
-  const blocks = xml.split(/<item[\s>]/i).slice(1, 11);
-  return blocks.map((b) => {
-    const link = safeUrl(tag(b, 'link'), 'cambojanews.com');
-    const title = plain(tag(b, 'title'), 160);
-    if (!link || !title) return null;
-    const body = tag(b, 'content:encoded') || tag(b, 'description');
-    let image = '';
-    const mc = b.match(/<media:content[^>]+url=["']([^"']+)["']/i) || b.match(/<enclosure[^>]+url=["']([^"']+)["']/i) || body.match(/<img[^>]+src=["']([^"']+)["']/i);
-    if (mc) image = safeUrl(mc[1]);
-    const d = new Date(plain(tag(b, 'pubDate')));
-    return {
-      id: 'cj_' + link,
-      source: 'cambojanews',
-      title,
-      excerpt: plain(tag(b, 'description') || body, 190),
-      image,
-      url: link,
-      date: isNaN(d) ? null : d.toISOString()
-    };
-  }).filter(Boolean);
-}
-
 async function fromNttv() {
   const sitemap = await getText('https://newstodaynttv.com.kh/sitemap.xml');
   // Article URLs are /<10-digit unix timestamp>; author pages live under /author/.
@@ -150,7 +124,7 @@ function fromOwnPosts() {
 }
 
 async function build() {
-  const results = await Promise.allSettled([fromCambojaNews(), fromNttv()]);
+  const results = await Promise.allSettled([fromNttv()]);
   const items = [...fromOwnPosts()];
   results.forEach((r) => { if (r.status === 'fulfilled') items.push(...r.value); });
   items.sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
