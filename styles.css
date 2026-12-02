@@ -1066,3 +1066,9 @@ button.faculty-item{cursor:pointer;}
 .news-more{margin-top:auto;font-size:12.5px;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:4px;}
 .news-credit{font-size:12px;color:var(--text-3);margin:22px 0 0;line-height:1.6;}
 a.news-card:hover .news-title{color:var(--accent);}
+
+/* Sticky footer: on short pages (no results, empty states) keep the footer at the bottom of the window instead of floating mid-screen. */
+.app-main{display:flex;flex-direction:column;min-height:calc(100vh / var(--page-zoom) - var(--nav-h) - 2px);}
+@supports (height:100dvh){.app-main{min-height:calc(100dvh / var(--page-zoom) - var(--nav-h) - 2px);}}
+.app-main>.view.active{flex:1 0 auto;min-width:0;}
+.app-main>.site-footer{flex:0 0 auto;}
