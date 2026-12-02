@@ -61,7 +61,7 @@
 .scroll-top-btn .material-symbols-outlined{font-size:22px;}
 *,*::before,*::after{box-sizing:border-box;}
 *,*::before,*::after{border-radius:0 !important;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth;}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 body{margin:0;font-family:'Google Sans','Helvetica Neue',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;}
 /* Enlarge UI without scaling the fixed grid background (body::before) */
 .navbar,.app-main,.site-footer{zoom:var(--page-zoom);}
