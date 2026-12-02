@@ -149,12 +149,12 @@ const VIEW_TITLES = {
   scholarship: "អាហារូបករណ៍ក្នុងស្រុក & អន្តរជាតិ — TreyVisai",
   bacii: "មគ្គុទ្ទេសក៍និទ្ទេសបាក់ឌុប & បើធ្លាក់រៀនអ្វី? — TreyVisai",
   facts: "តើអ្នកដឹងទេ? ការពិតអប់រំ & មតិយោបល់ — TreyVisai",
-  news: "ព័ត៌មាន — CamboJA, News Today NTTV & ព័ត៌មានអប់រំ | TreyVisai",
+  news: "ព័ត៌មាន — News Today NTTV | TreyVisai",
   terms: "លក្ខខណ្ឌប្រើប្រាស់ — TreyVisai"
 };
 
 /* News page state (declared early: restoreView() can call loadNews() while the file is still loading). */
-var newsItems=null,newsSources={},newsFilter="all",newsLoading=false;
+var newsItems=null,newsSources={},newsLoading=false;
 
 /* ===== Per-route SEO: keep description / canonical / social tags in sync with the current route ===== */
 const SEO_ORIGIN="https://www.treyvisai.com";
@@ -2924,15 +2924,12 @@ if(!checkSharedPlan()&&!checkSharedCost())restoreView();
 
 (function(){const el=document.getElementById("schools-updated");if(el)el.textContent="ព័ត៌មានសាលា "+schoolUpdatedLabel()+" · សូមផ្ទៀងផ្ទាត់ថ្លៃសិក្សា និងកាលបរិច្ឆេទជាមួយសាលាផ្ទាល់";})();
 
-/* ===== NEWS PAGE: /api/news merges CamboJA News, News Today NTTV and TreyVisai's own posts ===== */
+/* ===== NEWS PAGE: /api/news serves News Today NTTV headlines (plus any own posts) ===== */
 function newsDate(iso){const d=new Date(iso);return isNaN(d)?"":khDate(d.toISOString().slice(0,10));}
 function renderNews(){
-  const grid=document.getElementById("news-grid"),bar=document.getElementById("news-filters");
-  if(!grid||!bar)return;
-  const present=[...new Set((newsItems||[]).map(i=>i.source))];
-  bar.innerHTML=present.length>1?[["all","ទាំងអស់"],...present.map(k=>[k,(newsSources[k]||{}).name||k])]
-    .map(([k,l])=>`<button type="button" class="chip${newsFilter===k?" active":""}" onclick="newsFilter='${k}';renderNews()">${escapeHtml(l)}</button>`).join(""):"";
-  const list=(newsItems||[]).filter(i=>newsFilter==="all"||i.source===newsFilter);
+  const grid=document.getElementById("news-grid");
+  if(!grid)return;
+  const list=(newsItems||[]);
   if(!list.length){grid.innerHTML='<p class="page-sub">មិនអាចផ្ទុកព័ត៌មានបានពេលនេះទេ។ សូមព្យាយាមម្តងទៀតពេលក្រោយ។</p>';return;}
   grid.innerHTML=list.map(i=>{
     const src=newsSources[i.source]||{name:i.source};
