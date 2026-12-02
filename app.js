@@ -153,6 +153,9 @@ const VIEW_TITLES = {
   terms: "លក្ខខណ្ឌប្រើប្រាស់ — TreyVisai"
 };
 
+/* News page state (declared early: restoreView() can call loadNews() while the file is still loading). */
+var newsItems=null,newsSources={},newsFilter="all",newsLoading=false;
+
 /* ===== Per-route SEO: keep description / canonical / social tags in sync with the current route ===== */
 const SEO_ORIGIN="https://www.treyvisai.com";
 const SEO_DEFAULT_DESC=(document.querySelector('meta[name="description"]')||{}).content||"";
@@ -2922,7 +2925,6 @@ if(!checkSharedPlan()&&!checkSharedCost())restoreView();
 (function(){const el=document.getElementById("schools-updated");if(el)el.textContent="ព័ត៌មានសាលា "+schoolUpdatedLabel()+" · សូមផ្ទៀងផ្ទាត់ថ្លៃសិក្សា និងកាលបរិច្ឆេទជាមួយសាលាផ្ទាល់";})();
 
 /* ===== NEWS PAGE: /api/news merges CamboJA News, News Today NTTV and TreyVisai's own posts ===== */
-let newsItems=null,newsSources={},newsFilter="all",newsLoading=false;
 function newsDate(iso){const d=new Date(iso);return isNaN(d)?"":khDate(d.toISOString().slice(0,10));}
 function renderNews(){
   const grid=document.getElementById("news-grid"),bar=document.getElementById("news-filters");
