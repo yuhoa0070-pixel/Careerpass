@@ -173,6 +173,16 @@ function setSeo(o){
   if(r)r.setAttribute("content",o.noindex?"noindex, follow":"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1");
 }
 
+/* ===== School data "last updated" date. Bump SCHOOLS_DATA_UPDATED whenever school data is reviewed; a school can override it with its own `updated:"YYYY-MM-DD"` field. ===== */
+const SCHOOLS_DATA_UPDATED="2026-09-16";
+function khDigits(n){return String(n).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);}
+function khDate(iso){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||"");if(!m)return "";
+  const months=["មករា","កុម្ភៈ","មីនា","មេសា","ឧសភា","មិថុនា","កក្កដា","សីហា","កញ្ញា","តុលា","វិច្ឆិកា","ធ្នូ"];
+  return `${khDigits(+m[3])} ${months[+m[2]-1]} ${khDigits(m[1])}`;
+}
+function schoolUpdatedLabel(s){return "ធ្វើបច្ចុប្បន្នភាព "+khDate((s&&s.updated)||SCHOOLS_DATA_UPDATED);}
+
 function showView(v){
   document.querySelectorAll(".view").forEach(el=>el.classList.remove("active","fade-in"));
   const t=document.getElementById("view-"+v);
@@ -1456,6 +1466,7 @@ function openSchool(id){
       <span><i class="material-symbols-outlined">star</i> ${s.rating}</span>
       <span><i class="material-symbols-outlined">payments</i> ${tuitionLabel(s)}</span>
       <span><i class="material-symbols-outlined">schedule</i> ${s.duration} ឆ្នាំ</span>
+      <span title="សូមផ្ទៀងផ្ទាត់ថ្លៃសិក្សា និងកាលបរិច្ឆេទជាមួយសាលាផ្ទាល់"><i class="material-symbols-outlined">update</i> ${schoolUpdatedLabel(s)}</span>
     </div>
     <p class="detail-desc">${s.desc||""}</p>
     <div class="detail-grid">
@@ -2905,3 +2916,5 @@ document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
 // tab) can call into the comments system, so this must fire after everything above —
 // including SEED_COMMENTS/allComments — has finished being declared.
 if(!checkSharedPlan()&&!checkSharedCost())restoreView();
+
+(function(){const el=document.getElementById("schools-updated");if(el)el.textContent="ព័ត៌មានសាលា "+schoolUpdatedLabel()+" · សូមផ្ទៀងផ្ទាត់ថ្លៃសិក្សា និងកាលបរិច្ឆេទជាមួយសាលាផ្ទាល់";})();
