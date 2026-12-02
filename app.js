@@ -152,6 +152,27 @@ const VIEW_TITLES = {
   terms: "លក្ខខណ្ឌប្រើប្រាស់ — TreyVisai"
 };
 
+/* ===== Per-route SEO: keep description / canonical / social tags in sync with the current route ===== */
+const SEO_ORIGIN="https://www.treyvisai.com";
+const SEO_DEFAULT_DESC=(document.querySelector('meta[name="description"]')||{}).content||"";
+function setSeo(o){
+  const title=o.title||document.title;
+  const desc=(o.desc||SEO_DEFAULT_DESC).replace(/\s+/g," ").trim().slice(0,200);
+  const url=SEO_ORIGIN+(o.path&&o.path!=="/"?o.path:"/");
+  const set=(sel,attr,val)=>{const el=document.querySelector(sel);if(el)el.setAttribute(attr,val);};
+  document.title=title;
+  set('meta[name="description"]',"content",desc);
+  set('link[rel="canonical"]',"href",url);
+  set('meta[property="og:url"]',"content",url);
+  set('meta[property="og:title"]',"content",title);
+  set('meta[property="og:description"]',"content",desc);
+  set('meta[name="twitter:url"]',"content",url);
+  set('meta[name="twitter:title"]',"content",title);
+  set('meta[name="twitter:description"]',"content",desc);
+  let r=document.querySelector('meta[name="robots"]');
+  if(r)r.setAttribute("content",o.noindex?"noindex, follow":"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1");
+}
+
 function showView(v){
   document.querySelectorAll(".view").forEach(el=>el.classList.remove("active","fade-in"));
   const t=document.getElementById("view-"+v);
@@ -161,7 +182,8 @@ function showView(v){
   document.querySelectorAll(".s-link").forEach(l=>l.classList.toggle("active",l.dataset.view===v&&!l.dataset.cat));
   window.scrollTo({top:0,behavior:"smooth"});
   closeSidebar();
-  if(VIEW_TITLES[v]) document.title = VIEW_TITLES[v];
+  if(VIEW_TITLES[v]&&!v.endsWith("-detail")) setSeo({title:VIEW_TITLES[v],path:v==="home"?"/":"/"+v});
+  else if(VIEW_TITLES[v]) document.title = VIEW_TITLES[v];
   if(v==="schools")renderSchools();
   if(v==="careers")renderCareers();
   if(v==="cost")calcCost();
@@ -1402,7 +1424,7 @@ window.quickCommentForSchool = quickCommentForSchool;
 
 function openSchool(id){
   const s=schoolsData.find(x=>x.id===id);
-  if(!s)return;
+  if(!s){showView("schools");return;}
   const facHtml=(s.faculties&&s.faculties.length)?`
     <div class="detail-card">
       <h3><i class="material-symbols-outlined">account_tree</i> មហាវិទ្យាល័យ និងផ្នែក</h3>
@@ -1456,7 +1478,7 @@ function openSchool(id){
       </div>
     </div>`;
   showView("school-detail");
-  document.title = `${s.name} — មហាវិទ្យាល័យ & ថ្លៃសិក្សា | TreyVisai`;
+  setSeo({title:`${s.name} — មហាវិទ្យាល័យ & ថ្លៃសិក្សា | TreyVisai`,desc:`${s.name} — ព័ត៌មានមហាវិទ្យាល័យ ថ្លៃសិក្សា ជំនាញ និងទីតាំង នៅកម្ពុជា។ ប្រៀបធៀបសាលា និងគណនាថ្លៃសិក្សានៅ TreyVisai។`,path:"/school/"+encodeURIComponent(id)});
   try{sessionStorage.setItem("tv_detail","school:"+id);}catch(e){}
   if(history.replaceState)history.replaceState(null,"","/school/"+encodeURIComponent(id));
 }
@@ -1770,7 +1792,7 @@ function renderCareers(){
 function gotoJobPage(p){jobPage=p;renderCareers();window.scrollTo({top:0,behavior:"smooth"});}
 function openCareer(id){
   const j=careersList.find(x=>x.id===id);
-  if(!j)return;
+  if(!j){showView("careers");return;}
   const rel=(j.schools||[]).map(sid=>schoolsData.find(s=>s.id===sid)).filter(Boolean);
   const relHtml=rel.length?rel.map(s=>`<button type="button" class="rel-school" onclick="openSchool('${s.id}')">${schoolLogo(s,"width:38px;height:38px;")}<div><div style="font-weight:700;font-size:13px">${s.name}</div><div style="font-size:11px;color:var(--text-3)">${provinceLabel(s.province)} · ${tuitionLabel(s)}</div></div><i class="material-symbols-outlined" style="margin-left:auto;color:var(--text-3)">chevron_right</i></button>`).join(""):'<p style="font-size:13px;color:var(--text-3)">មិនមានទិន្នន័យសាលា</p>';
   document.getElementById("career-detail").innerHTML=`
@@ -1813,7 +1835,7 @@ function openCareer(id){
       </div>
     </div>`;
   showView("career-detail");
-  document.title = `${j.name} — ប្រាក់ខែ & ជំនាញ | TreyVisai`;
+  setSeo({title:`${j.name} — ប្រាក់ខែ & ជំនាញ | TreyVisai`,desc:`${j.name}${j.salary?" — ប្រាក់ខែ "+j.salary:""}។ ${j.desc||""}`,path:"/career/"+encodeURIComponent(id)});
   try{sessionStorage.setItem("tv_detail","career:"+id);}catch(e){}
   if(history.replaceState)history.replaceState(null,"","/career/"+encodeURIComponent(id));
 }

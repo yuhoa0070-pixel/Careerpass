@@ -973,7 +973,7 @@ button.faculty-item{cursor:pointer;}
 @media(min-width:768px){.bacii-grid{grid-template-columns:1fr 1fr;}}
 .bacii-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 22px;display:flex;flex-direction:column;position:relative;box-shadow:var(--shadow-sm);transition:transform .2s var(--ease),box-shadow .2s var(--ease);}
 .bacii-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
-.bacii-card.highlighted{border:2px solid var(--accent);background:linear-gradient(180deg,var(--card) 0%,rgba(124,58,237,.03) 100%);}
+.bacii-card.highlighted{border:1px solid var(--border);background:linear-gradient(180deg,var(--card) 0%,rgba(124,58,237,.03) 100%);}
 .bacii-card-badge{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent-tint);color:var(--accent);margin-bottom:14px;}
 .bacii-card-badge.free{background:rgba(2,132,199,.12);color:#0284c7;}
 .bacii-card-badge.fast{background:rgba(217,119,6,.12);color:#b45309;}
