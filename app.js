@@ -1032,7 +1032,7 @@ function renderScholarships(){
   if (empty) empty.style.display = "none";
 
   grid.innerHTML = filtered.map((s, i) => `
-    <div class="scholar-card" style="animation-delay:${i * 0.03 + 0.02}s;background-image:url('/public/scholarships/bg/${s.id}.jpg')" role="button" tabindex="0" onclick="openScholarship('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' ')openScholarship('${s.id}')">
+    <div class="scholar-card" style="animation-delay:${i * 0.03 + 0.02}s;background-image:url('/public/scholarships/bg/${s.id}.webp')" role="button" tabindex="0" onclick="openScholarship('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' ')openScholarship('${s.id}')">
       <div class="sch-badge-pill ${s.coverageType === 'partial' ? 'partial' : ''}"><i class="material-symbols-outlined">workspace_premium</i>${s.coverageLabel}</div>
       <div class="sch-country-flag">${s.country}</div>
       <div class="sch-scrim">
@@ -1769,7 +1769,7 @@ function renderCareers(){
   const pageItems=filtered.slice(start,start+JOBS_PER_PAGE);
   grid.innerHTML=pageItems.map((j,i)=>`
     <div class="job-card" style="animation-delay:${i*.04+.02}s" role="button" tabindex="0" onclick="openCareer('${j.id}')">
-      <img class="job-card-bg" src="/public/careers/${j.id}.jpg" alt="${j.name}" loading="lazy" onerror="this.onerror=null;this.src='/public/careers/cats/${j.cat}.jpg';">
+      <img class="job-card-bg" src="/public/careers/${j.id}.webp" alt="${j.name}" loading="lazy" onerror="this.onerror=null;this.src='/public/careers/cats/${j.cat}.webp';">
       <div class="job-top-bar">
         <span class="job-cat-badge" title="${j.name}"><i class="material-symbols-outlined">${j.icon}</i></span>
         ${j.growing?`<span class="job-grow-badge"><i class="material-symbols-outlined">trending_up</i> កំពុងកើនឡើង</span>`:""}
@@ -1798,7 +1798,7 @@ function openCareer(id){
   document.getElementById("career-detail").innerHTML=`
     <div class="career-hero-banner">
       <div class="career-hero-skeleton"></div>
-      <img class="career-hero-img" src="/public/careers/${j.id}.jpg" alt="" onload="this.parentNode.classList.add('loaded')" onerror="this.parentNode.classList.add('loaded')">
+      <img class="career-hero-img" src="/public/careers/${j.id}.webp" alt="" onload="this.parentNode.classList.add('loaded')" onerror="this.parentNode.classList.add('loaded')">
       <button type="button" class="detail-back detail-back-overlay" onclick="showView('careers')"><i class="material-symbols-outlined">arrow_back</i> ត្រលប់ទៅអាជីព</button>
       <div class="career-hero-scrim">
         <div class="career-hero-logo"><i class="material-symbols-outlined">${j.icon}</i></div>
@@ -2512,7 +2512,7 @@ function initHomeFeatured(){
   const list=diverse.slice(0,6);
   host.innerHTML=list.map((j,i)=>`
     <div class="job-card" style="animation-delay:${i*.04+.02}s" role="button" tabindex="0" onclick="openCareer('${j.id}')">
-      <img class="job-card-bg" src="/public/careers/${j.id}.jpg" alt="${j.name}" loading="lazy" onerror="this.onerror=null;this.src='/public/careers/cats/${j.cat}.jpg';">
+      <img class="job-card-bg" src="/public/careers/${j.id}.webp" alt="${j.name}" loading="lazy" onerror="this.onerror=null;this.src='/public/careers/cats/${j.cat}.webp';">
       <div class="job-top-bar">
         <span class="job-cat-badge" title="${j.name}"><i class="material-symbols-outlined">${j.icon}</i></span>
         ${j.growing?`<span class="job-grow-badge"><i class="material-symbols-outlined">trending_up</i> កំពុងកើនឡើង</span>`:""}
