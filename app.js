@@ -149,12 +149,9 @@ const VIEW_TITLES = {
   scholarship: "អាហារូបករណ៍ក្នុងស្រុក & អន្តរជាតិ — TreyVisai",
   bacii: "មគ្គុទ្ទេសក៍និទ្ទេសបាក់ឌុប & បើធ្លាក់រៀនអ្វី? — TreyVisai",
   facts: "តើអ្នកដឹងទេ? ការពិតអប់រំ & មតិយោបល់ — TreyVisai",
-  news: "ព័ត៌មាន — News Today NTTV | TreyVisai",
   terms: "លក្ខខណ្ឌប្រើប្រាស់ — TreyVisai"
 };
 
-/* News page state (declared early: restoreView() can call loadNews() while the file is still loading). */
-var newsItems=null,newsSources={},newsLoading=false;
 
 /* ===== Per-route SEO: keep description / canonical / social tags in sync with the current route ===== */
 const SEO_ORIGIN="https://www.treyvisai.com";
@@ -203,7 +200,6 @@ function showView(v){
   if(v==="cost")calcCost();
   if(v==="scholarship")renderScholarships();
   if(v==="facts")renderHomeVoices();
-  if(v==="news")loadNews();
   if(v==="home"){
     typeHero();
     if(window.__layoutHero3D)window.__layoutHero3D();
@@ -2924,31 +2920,3 @@ if(!checkSharedPlan()&&!checkSharedCost())restoreView();
 
 (function(){const el=document.getElementById("schools-updated");if(el)el.textContent="ព័ត៌មានសាលា "+schoolUpdatedLabel()+" · សូមផ្ទៀងផ្ទាត់ថ្លៃសិក្សា និងកាលបរិច្ឆេទជាមួយសាលាផ្ទាល់";})();
 
-/* ===== NEWS PAGE: /api/news serves News Today NTTV headlines (plus any own posts) ===== */
-function newsDate(iso){const d=new Date(iso);return isNaN(d)?"":khDate(d.toISOString().slice(0,10));}
-function renderNews(){
-  const grid=document.getElementById("news-grid");
-  if(!grid)return;
-  const list=(newsItems||[]);
-  if(!list.length){grid.innerHTML='<p class="page-sub">មិនអាចផ្ទុកព័ត៌មានបានពេលនេះទេ។ សូមព្យាយាមម្តងទៀតពេលក្រោយ។</p>';return;}
-  grid.innerHTML=list.map(i=>{
-    const src=newsSources[i.source]||{name:i.source};
-    const external=/^https:/.test(i.url||"");
-    const tagOpen=i.url?`<a class="news-card" href="${escapeHtml(i.url)}"${external?' target="_blank" rel="noopener noreferrer"':""}>`:'<div class="news-card">';
-    const tagClose=i.url?"</a>":"</div>";
-    const img=i.image?`<img src="${escapeHtml(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
-    return `${tagOpen}<div class="news-img">${img}<i class="material-symbols-outlined">newspaper</i></div><div class="news-body"><div class="news-meta"><span class="news-src">${escapeHtml(src.name)}</span><span>${escapeHtml(newsDate(i.date))}</span></div><h3 class="news-title">${escapeHtml(i.title)}</h3>${i.excerpt?`<p class="news-excerpt">${escapeHtml(i.excerpt)}</p>`:""}${i.url?`<span class="news-more">${external?"អានបន្តនៅ "+escapeHtml(src.name):"អានបន្ត"} <i class="material-symbols-outlined" style="font-size:15px">arrow_forward</i></span>`:""}</div>${tagClose}`;
-  }).join("");
-}
-async function loadNews(){
-  if(newsItems){renderNews();return;}
-  if(newsLoading)return;
-  newsLoading=true;
-  try{
-    const res=await fetch("/api/news");
-    if(res.ok){const d=await res.json();newsItems=Array.isArray(d.items)?d.items:[];newsSources=d.sources||{};}
-  }catch(e){}
-  newsLoading=false;
-  if(!newsItems)newsItems=[];
-  renderNews();
-}

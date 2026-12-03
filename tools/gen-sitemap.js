@@ -12,7 +12,7 @@ const careers = ids("const careersList");
 const base = "https://www.treyvisai.com";
 const today = new Date().toISOString().slice(0, 10);
 const pages = [["/", "1.0", "daily"], ["/schools", "0.9", "daily"], ["/careers", "0.9", "daily"], ["/bacii", "0.8", "weekly"],
-  ["/cost", "0.8", "weekly"], ["/scholarship", "0.8", "weekly"], ["/news", "0.7", "daily"], ["/facts", "0.6", "weekly"], ["/terms", "0.3", "monthly"]];
+  ["/cost", "0.8", "weekly"], ["/scholarship", "0.8", "weekly"], ["/facts", "0.6", "weekly"], ["/terms", "0.3", "monthly"]];
 const entry = (p, pr, cf) => `  <url>\n    <loc>${base}${p}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${cf}</changefreq>\n    <priority>${pr}</priority>\n  </url>`;
 const out = [...pages.map(([p, pr, cf]) => entry(p, pr, cf)),
   ...schools.map(i => entry("/school/" + encodeURIComponent(i), "0.7", "monthly")),
