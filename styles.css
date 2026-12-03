@@ -1057,3 +1057,13 @@ button.faculty-item{cursor:pointer;}
 @supports (height:100dvh){.app-main{min-height:calc(100dvh / var(--page-zoom) - var(--nav-h) - 2px);}}
 .app-main>.view.active{flex:1 0 auto;min-width:0;}
 .app-main>.site-footer{flex:0 0 auto;}
+
+/* Phones: bigger tap targets, and hide unreadably tiny text in the decorative hero cards. */
+@media (max-width:720px){
+  .search-box input{padding:10px 0;min-height:40px;}
+  .voice-school-tag{padding:8px 12px;font-size:12px;}
+  .range-wrap input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-10px;}
+  .range-wrap input[type=range]::-moz-range-thumb{width:24px;height:24px;}
+  .range-wrap input[type=range]{margin:10px 0;}
+  .lc-top,.lc-body,.lc-logo{display:none !important;}
+}
