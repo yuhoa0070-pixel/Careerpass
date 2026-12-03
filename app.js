@@ -176,6 +176,7 @@ function setSeo(o){
 
 /* ===== School data "last updated" date. Bump SCHOOLS_DATA_UPDATED whenever school data is reviewed; a school can override it with its own `updated:"YYYY-MM-DD"` field. ===== */
 const SCHOOLS_DATA_UPDATED="2026-09-16";
+const SCHOLARSHIPS_DATA_UPDATED="2026-12-03";
 function khDigits(n){return String(n).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);}
 function khDate(iso){
   const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||"");if(!m)return "";
@@ -643,7 +644,7 @@ const scholarshipsData = [
     amount: "ពេញលេញ (~£40,000 សរុប)",
     level: "postgrad",
     levelLabel: "អនុបណ្ឌិត ១ ឆ្នាំ (Master's)",
-    deadline: "សីហា – វិច្ឆិកា រៀងរាល់ឆ្នាំ",
+    deadline: "សីហា – ដើមតុលា រៀងរាល់ឆ្នាំ (ឆ្នាំ ២០២៧/២៨ បានបិទ ៦ តុលា ២០២៦)",
     desc: "អាហារូបករណ៍ថ្នាក់ដឹកនាំពិភពលោករបស់រដ្ឋាភិបាលអង់គ្លេស សម្រាប់ការសិក្សាថ្នាក់អនុបណ្ឌិតរយៈពេល ១ ឆ្នាំ នៅគ្រប់សាកលវិទ្យាល័យកំពូលៗនៅ UK (Oxford, Cambridge, LSE, UCL, Edinburgh...)។",
     benefits: [
       "ថ្លៃសិក្សាអនុបណ្ឌិត ១០០% ទាំងស្រុង",
@@ -1320,7 +1321,7 @@ function renderSchools(){
       <p class="school-name">${s.name}</p>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
         <span class="school-type-badge ${typeBadgeClass(s.type)}">${typeLabel(s.type, s)}</span>
-        <span style="font-size:12px;color:var(--text-3)"><i class="material-symbols-outlined" style="font-size:14px;vertical-align:-2px">location_on</i>${provinceLabel(s.province)} · ★ ${s.rating}</span>
+        <span style="font-size:12px;color:var(--text-3)"><i class="material-symbols-outlined" style="font-size:14px;vertical-align:-2px">location_on</i>${provinceLabel(s.province)}</span>
       </div>
       <div class="school-programs">${s.programs.map(p=>`<span class="school-prog-tag">${p}</span>`).join("")}</div>
       <div class="school-footer">
@@ -1464,7 +1465,6 @@ function openSchool(id){
     </div>
     <div class="detail-meta">
       <span><i class="material-symbols-outlined">location_on</i> ${provinceLabel(s.province)}</span>
-      <span><i class="material-symbols-outlined">star</i> ${s.rating}</span>
       <span><i class="material-symbols-outlined">payments</i> ${tuitionLabel(s)}</span>
       <span><i class="material-symbols-outlined">schedule</i> ${s.duration} ឆ្នាំ</span>
       <span title="សូមផ្ទៀងផ្ទាត់ថ្លៃសិក្សា និងកាលបរិច្ឆេទជាមួយសាលាផ្ទាល់"><i class="material-symbols-outlined">update</i> ${schoolUpdatedLabel(s)}</span>
@@ -1479,7 +1479,7 @@ function openSchool(id){
         ${s.address?`<div class="info-row"><span class="lbl"><i class="material-symbols-outlined">pin_drop</i> អាសយដ្ឋាន</span><span class="val" style="font-size:12px;text-align:right;max-width:60%">${s.address}</span></div>`:""}
         <div class="info-row"><span class="lbl"><i class="material-symbols-outlined">payments</i> ថ្លៃ/ឆ្នាំ</span><span class="val">${tuitionLabel(s)}</span></div>
         <div class="info-row"><span class="lbl"><i class="material-symbols-outlined">schedule</i> រយៈពេល</span><span class="val">${s.duration} ឆ្នាំ</span></div>
-        <div class="info-row"><span class="lbl"><i class="material-symbols-outlined">star</i> វាយតម្លៃ</span><span class="val">★ ${s.rating}</span></div>
+        
         ${s.website?`<div class="info-row"><span class="lbl"><i class="material-symbols-outlined">language</i> គេហទំព័រ</span><span class="val"><a href="${s.website}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline">មើលគេហទំព័រ ↗</a></span></div>`:""}
         ${s.careers&&s.careers.length?`<div style="margin-top:16px"><div style="font-size:12px;color:var(--text-3);font-weight:600;margin-bottom:8px">វិស័យពាក់ព័ន្ធ</div><div class="detail-tags">${s.careers.map(c=>'<span class="tag">'+careerLabel(c)+'</span>').join("")}</div></div>`:""}
         <div class="detail-actions">
@@ -1515,7 +1515,6 @@ function showCompare(){
     ["ខេត្ត",s=>provinceLabel(s.province)],
     ["ថ្លៃ/ឆ្នាំ",s=>tuitionLabel(s)],
     ["រយៈពេល",s=>s.duration+" ឆ្នាំ"],
-    ["ការវាយតម្លៃ",s=>"★ "+s.rating],
     ["ផ្នែក",s=>s.programs.join(", ")]
   ];
   const thead=`<tr><th>ចំណុច</th>${sel.map(s=>`<th>${s.name.split(" ")[0]}</th>`).join("")}</tr>`;
@@ -1968,7 +1967,7 @@ function planSchoolCard(id){
     <p class="school-name">${s.name}</p>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
       <span class="school-type-badge ${typeBadgeClass(s.type)}">${typeLabel(s.type, s)}</span>
-      <span style="font-size:12px;color:var(--text-3)"><i class="material-symbols-outlined" style="font-size:14px;vertical-align:-2px">location_on</i>${provinceLabel(s.province)} · ★ ${s.rating}</span>
+      <span style="font-size:12px;color:var(--text-3)"><i class="material-symbols-outlined" style="font-size:14px;vertical-align:-2px">location_on</i>${provinceLabel(s.province)}</span>
     </div>
     <div class="school-footer"><span class="school-tuition">${tuitionLabel(s)}</span><span class="school-view-more">មើលលម្អិត →</span></div>
   </div>`;
@@ -2134,7 +2133,7 @@ function renderSharedPlan(data){
     html+=`<div class="plan-block"><div class="plan-block-head"><h3><i class="material-symbols-outlined">work</i> អាជីពគោលដៅ</h3></div><div class="job-card" style="animation:none;opacity:1;cursor:default"><p class="job-name">${careerName}</p></div></div>`;
   }
   if(data.s&&data.s.length){
-    const cards=data.s.map(id=>{const s=schoolsData.find(x=>x.id===id);if(!s)return"";return `<div class="school-card" style="animation:none;opacity:1;cursor:default"><div class="school-card-top">${schoolLogo(s)}</div><p class="school-name">${s.name}</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><span class="school-type-badge ${typeBadgeClass(s.type)}">${typeLabel(s.type, s)}</span><span style="font-size:12px;color:var(--text-3)">${provinceLabel(s.province)} · ★ ${s.rating}</span></div><div class="school-footer"><span class="school-tuition">${tuitionLabel(s)}</span></div></div>`;}).join("");
+    const cards=data.s.map(id=>{const s=schoolsData.find(x=>x.id===id);if(!s)return"";return `<div class="school-card" style="animation:none;opacity:1;cursor:default"><div class="school-card-top">${schoolLogo(s)}</div><p class="school-name">${s.name}</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><span class="school-type-badge ${typeBadgeClass(s.type)}">${typeLabel(s.type, s)}</span><span style="font-size:12px;color:var(--text-3)">${provinceLabel(s.province)}</span></div><div class="school-footer"><span class="school-tuition">${tuitionLabel(s)}</span></div></div>`;}).join("");
     html+=`<div class="plan-block"><div class="plan-block-head"><h3><i class="material-symbols-outlined">school</i> សាលាដែលចាប់អារម្មណ៍</h3></div><div class="schools-grid">${cards}</div></div>`;
   }
   if(data.k){
@@ -2918,5 +2917,6 @@ document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
 // including SEED_COMMENTS/allComments — has finished being declared.
 if(!checkSharedPlan()&&!checkSharedCost())restoreView();
 
+(function(){const el=document.getElementById("scholarships-updated");if(el)el.textContent="ព័ត៌មានអាហារូបករណ៍ ធ្វើបច្ចុប្បន្នភាព "+khDate(SCHOLARSHIPS_DATA_UPDATED)+" · កាលបរិច្ឆេទអាចប្ដូរ សូមផ្ទៀងផ្ទាត់ជាមួយគេហទំព័រផ្លូវការ";})();
 (function(){const el=document.getElementById("schools-updated");if(el)el.textContent="ព័ត៌មានសាលា "+schoolUpdatedLabel()+" · សូមផ្ទៀងផ្ទាត់ថ្លៃសិក្សា និងកាលបរិច្ឆេទជាមួយសាលាផ្ទាល់";})();
 
