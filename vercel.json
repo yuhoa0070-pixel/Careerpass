@@ -6,7 +6,7 @@
   "outputDirectory": ".",
   "rewrites": [
     {
-      "source": "/:page(schools|careers|bacii|cost|scholarship|scholarships|facts|news|terms|shared)",
+      "source": "/:page(schools|careers|bacii|cost|scholarship|scholarships|facts|terms|shared)",
       "destination": "/index.html"
     },
     {
