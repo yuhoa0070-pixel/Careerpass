@@ -176,6 +176,7 @@ function setSeo(o){
 
 /* ===== School data "last updated" date. Bump SCHOOLS_DATA_UPDATED whenever school data is reviewed; a school can override it with its own `updated:"YYYY-MM-DD"` field. ===== */
 const SCHOOLS_DATA_UPDATED="2026-09-16";
+const SCHOLARSHIPS_DATA_UPDATED="2026-12-03";
 function khDigits(n){return String(n).replace(/\d/g,d=>"០១២៣៤៥៦៧៨៩"[d]);}
 function khDate(iso){
   const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||"");if(!m)return "";
@@ -643,7 +644,7 @@ const scholarshipsData = [
     amount: "ពេញលេញ (~£40,000 សរុប)",
     level: "postgrad",
     levelLabel: "អនុបណ្ឌិត ១ ឆ្នាំ (Master's)",
-    deadline: "សីហា – វិច្ឆិកា រៀងរាល់ឆ្នាំ",
+    deadline: "សីហា – ដើមតុលា រៀងរាល់ឆ្នាំ (ឆ្នាំ ២០២៧/២៨ បានបិទ ៦ តុលា ២០២៦)",
     desc: "អាហារូបករណ៍ថ្នាក់ដឹកនាំពិភពលោករបស់រដ្ឋាភិបាលអង់គ្លេស សម្រាប់ការសិក្សាថ្នាក់អនុបណ្ឌិតរយៈពេល ១ ឆ្នាំ នៅគ្រប់សាកលវិទ្យាល័យកំពូលៗនៅ UK (Oxford, Cambridge, LSE, UCL, Edinburgh...)។",
     benefits: [
       "ថ្លៃសិក្សាអនុបណ្ឌិត ១០០% ទាំងស្រុង",
@@ -2918,5 +2919,6 @@ document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
 // including SEED_COMMENTS/allComments — has finished being declared.
 if(!checkSharedPlan()&&!checkSharedCost())restoreView();
 
+(function(){const el=document.getElementById("scholarships-updated");if(el)el.textContent="ព័ត៌មានអាហារូបករណ៍ ធ្វើបច្ចុប្បន្នភាព "+khDate(SCHOLARSHIPS_DATA_UPDATED)+" · កាលបរិច្ឆេទអាចប្ដូរ សូមផ្ទៀងផ្ទាត់ជាមួយគេហទំព័រផ្លូវការ";})();
 (function(){const el=document.getElementById("schools-updated");if(el)el.textContent="ព័ត៌មានសាលា "+schoolUpdatedLabel()+" · សូមផ្ទៀងផ្ទាត់ថ្លៃសិក្សា និងកាលបរិច្ឆេទជាមួយសាលាផ្ទាល់";})();
 
